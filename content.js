@@ -11,7 +11,7 @@
 const SITE = {
   name: 'garlic handbook',
   notice: 'Community handbook by [@mvknd](https://x.com/mvknd), with help from @NBA7 and @yesch. Hosted by GarlicSaves.',
-  version: 'Based on GarlicTransfer 0.4.32, as of 29 December 2026.',
+  version: 'Based on GarlicTransfer 0.4.35, as of 29 December 2026.',
   issues: 'https://github.com/earthonion/GarlicTransfer/issues',
   discord: 'https://discord.gg/WAjsqN5FUb',
   lookup: 'https://garlicsaves.com/tools/error-lookup',
@@ -96,10 +96,10 @@ const GUIDES = [
 
 { id: 'queue', g: 'help', t: 'Free queue and priority', s: 'Queue is slow or closed',
   intro: 'Every job and every transfer needs a console that does the processing. That is why it can take a while or be temporarily unavailable.',
-  k: ['free queue closed', 'priority price cost', 'how many jobs per day', 'job waits long time', 'volunteer consoles'],
+  k: ['free queue closed', 'queue full 500 jobs', 'priority price cost', 'how many jobs per day', 'job waits long time', 'volunteer consoles'],
   tables: [{ h: 'Your three options', c: ['Option', 'What you get', 'Limits'], r: [
-    ['Free queue', 'Processing by volunteers’ consoles', '15 pairing requests (PPR) per 12 hours. The queue closes temporarily when full.'],
-    ['Priority', 'Processing by GarlicSaves itself, even when the free queue is closed', '15 jobs per minute, paid'],
+    ['Free queue', 'Processing by volunteers’ consoles', 'Transfers: 15 pairing requests (PPR) per 12 hours. Save jobs: the queue holds up to 500 waiting jobs across all users and closes temporarily when full.'],
+    ['Priority', 'Processing by GarlicSaves itself, even when the free queue is closed', '15 jobs per minute, including PPR, and 2 active save jobs at once. Paid.'],
     ['Your own jailbroken PS5', 'Processing on your home network: [[jailbroken-ps5]]', 'Needs suitable firmware']] }],
   stepsTitle: 'Check the status',
   steps: [
@@ -109,18 +109,18 @@ const GUIDES = [
   extra: [
     { h: 'Priority prices', c: ['Pass', 'Price', 'Renewal'], r: [
       ['24 hours, up to 100 jobs', '$3', 'none'], ['30 days', '$5', 'monthly or one-time'], ['65 days', '$10', 'none'], ['120 days', '$15', 'none'], ['365 days', '$39.99', 'none']],
-      note: 'If you have a $5 one-time pass with more than 32 minutes left, open [Account](https://garlicsaves.com/account) to switch to monthly Priority for $0 today and unlock 25 GB of cloud backups. The first $5 renewal is due when the pass expires, then $5 monthly until canceled. As of 29 December 2026. Check the [current price](https://garlicsaves.com/plans/priority) before you buy.' },
+      note: 'If you have a $5 one-time pass with more than 32 minutes left, open [Account](https://garlicsaves.com/account) to switch to monthly Priority for $0 today and unlock 25 GB of cloud backups. The first $5 renewal is due when the pass expires, then $5 monthly until canceled. The monthly, 120-day and 365-day plans include 25 GB of cloud backups; the one-time $5 pass does not. As of 29 December 2026. Check the [current price](https://garlicsaves.com/plans/priority) before you buy.' },
     { h: 'What still works when the queue is closed', list: ['Editing and exporting saves that are already decrypted', '[[local-files]], [[history]] and all public lookup tools'] }],
-  tip: 'Free pairing requests (PPR) have a separate limit over a rolling 12-hour period: 15 ppr_derive per 12 hours. Open [Account](https://garlicsaves.com/account) to see your allowance and when the next request becomes available.',
+  tip: 'Free pairing requests (PPR) have a separate limit over a rolling 12-hour period: 15 ppr_derive per 12 hours. Open [Account](https://garlicsaves.com/account) to see your allowance and when the next request becomes available. If the limit is used up, the app shows the message from GarlicSaves.',
   probs: [
     { q: 'The free queue is closed', st: 'queue', top: 1,
-      a: ['Check the status: click the **GarlicSaves** badge at the bottom of the app’s sidebar, or open [garlicsaves.com/stats](https://garlicsaves.com/stats).', 'Wait. The queue closes temporarily when it is full, and the app tells you when it opens again.', 'If you can’t wait, Priority works while the free queue is closed, and so does [[jailbroken-ps5|your own jailbroken PS5]].'],
+      a: ['Check the status: click the **GarlicSaves** badge at the bottom of the app’s sidebar, or open [garlicsaves.com/stats](https://garlicsaves.com/stats).', 'Wait. The queue closes temporarily when 500 jobs are waiting, and the app tells you when it opens again.', 'If you can’t wait, Priority works while the free queue is closed, and so does [[jailbroken-ps5|your own jailbroken PS5]].'],
       k: ['free queue is closed', 'queue full', 'service unavailable no workers online', 'garlicsaves down offline', 'cannot start job queue closed', 'no volunteers online'] },
     { q: 'My job waits a long time', st: 'queue', top: 1,
       a: 'Free jobs run on volunteers’ consoles, so waiting is normal when many people are using them. See how many jobs are waiting at [garlicsaves.com/stats](https://garlicsaves.com/stats). For faster processing, see [[queue|Priority and your own PS5]].',
       k: ['job stuck queued', 'job pending waiting forever', 'resign taking too long', 'decrypt stuck at queued', 'encrypt never finishes', 'status stays queued running', 'how long does it take slow'] },
     { q: 'I reached the free limit', st: 'queue',
-      a: 'Free pairing requests (PPR) are limited to 15 per 12 hours. Check [Account](https://garlicsaves.com/account) for the next available time. Each request drops out of the count after 12 hours. If the free save queue is full, check [service status](https://garlicsaves.com/stats) for reopening. [[queue|Priority]] has a limit of 15 jobs per minute instead, and with [[jailbroken-ps5|your own jailbroken PS5]] the free limit does not apply.',
+      a: 'Free pairing requests (PPR) are limited to 15 per 12 hours. Check [Account](https://garlicsaves.com/account) for the next available time. Each request drops out of the count after 12 hours. The app shows the message from GarlicSaves when the limit is used up. If the free save queue is full, check [service status](https://garlicsaves.com/stats) for reopening. [[queue|Priority]] has a limit of 15 jobs per minute instead, and with [[jailbroken-ps5|your own jailbroken PS5]] the free limit does not apply.',
       k: ['daily limit reached', 'ppr limit reached', 'ppr_derive limit 12 hours', 'free pairing request limit', 'daily limit reached 30 jobs', 'daily limit reached 50 jobs', 'how many free jobs do i get', 'how many free jobs per day', 'too many jobs today', 'how many saves per day', 'limit exceeded'] },
     { q: 'I want to cancel Priority', st: 'queue',
       a: 'In GarlicTransfer, open **Settings** and click **Manage or cancel** next to **Priority Queue**. Otherwise the monthly subscription renews automatically.',
@@ -137,7 +137,7 @@ const GUIDES = [
   need: ['GarlicSaves account', 'GarlicTransfer from the [official download page](https://github.com/earthonion/GarlicTransfer/releases/latest)'],
   steps: ['Open **Settings → Oracle** and leave **Use remote oracle** on.', 'Click **Authorize this installation**.', 'Sign in through your browser and check that the code matches the one in the app.', 'Approve the request and return to the app.', 'Click **Save settings**.', 'Pair the PS5: [[locate-ps5]].'],
   tables: [{ h: 'Important settings', c: ['Setting', 'Meaning'], r: [
-    ['Save storage', 'Folder for your saves. If the library is empty after the update to 0.4.32, choose your previous GarlicTransfer folder here. Changing it does not move existing files.'], ['Saved accounts', 'Stores account IDs under names you choose'], ['Pairing waits up to', 'Increase this when the queue is long, 30 minutes at most'], ['Priority Queue', 'Paid priority access: [[queue]]'], ['Privacy and Skin', 'In the left sidebar: [[skins-privacy]]'], ['Language', 'Automatic, English, Simplified Chinese or Portuguese (Brazil)'], ['Proxy address', 'Only needed if your network requires a proxy']] }],
+    ['Save storage', 'Folder for your saves. If the library is empty after the update to 0.4.32 or later, choose your previous GarlicTransfer folder here. Changing it does not move existing files.'], ['Saved accounts', 'Stores account IDs under names you choose'], ['Pairing waits up to', 'Increase this when the queue is long, 30 minutes at most'], ['Priority Queue', 'Paid priority access: [[queue]]'], ['Privacy and Skin', 'In the left sidebar: [[skins-privacy]]'], ['Language', 'Automatic, English, Simplified Chinese or Portuguese (Brazil)'], ['Proxy address', 'Only needed if your network requires a proxy']] }],
   warn: '**Security:** Never share the `config.ini` file. It can contain your access key.',
   probs: [
     { q: 'The browser does not open for authorization', st: 'setup', a: 'Click **Copy link** and open the address yourself.', k: ['browser does not open authorize', 'authorize installation nothing happens', 'login page doesnt open from app'] },
@@ -181,10 +181,11 @@ const GUIDES = [
   intro: 'This is how you put an encrypted save on the PS5.',
   k: ['upload save to ps5', 'put save on ps5', 'put a downloaded save on my ps5', 'send save from pc to ps5', 'install downloaded save on ps5', 'import save to console', 'prepare upload'],
   need: ['Encrypted save for the correct account', 'Installed game with the same Title ID', 'Verified backup of the old save'],
-  steps: ['Click **Prepare Upload**.', 'Choose the user under **Upload to user**. If the user is missing, click **Refresh users**.', 'Select the save. Use **Add external save…**, **Add save folder…** or **Add save ZIP…** for external files. For PS4, the `.bin` file from the same folder is added automatically.', 'For external files, enter the Title ID, for example `PPSA12345` (PS5) or `CUSA12345` (PS4).', 'Delete the old save for this game on the PS5 under **Settings → Storage → Saved Data**. Otherwise the console skips the new one.', 'Click **Upload**. With **Send one by one**, one failed save does not stop the others.', 'On the PS5, open **Settings → System → System Software → Data Transfer** and choose **GarlicTransfer**.', 'Follow the prompts on the PS5 and choose **Start transfer**.', 'Do not press the PS5 power button now. The app sends the signal itself.', 'Wait until everything is finished, then start the game.'],
+  steps: ['Click **Prepare Upload**.', 'Choose the user under **Upload to user**. If the user is missing, click **Refresh users**.', 'Select the save. Use **Add external save…**, **Add save folder…** or **Add save ZIP…** for external files. For PS4, the `.bin` file from the same folder is added automatically.', 'For external files, enter the Title ID, for example `PPSA12345` (PS5) or `CUSA12345` (PS4).', 'Delete the old save for this game on the PS5 under **Settings → Storage → Saved Data**. Otherwise the console skips the new one.', 'Click **Upload**. With **Send one by one**, one failed save does not stop the others.', 'On the PS5, open **Settings → System → System Software → Data Transfer** and choose **GarlicTransfer**.', 'Follow the prompts on the PS5 and choose **Start transfer**. Select only the saves and leave **Copy Console Settings** unchecked.', 'Do not press the PS5 power button now. The app sends the signal itself.', 'Wait until everything is finished, then start the game.'],
   tip: 'The PC and PS5 must be on the same home network. If the target PS5 is in another household, the app must run on a PC there.',
   probs: [
     { q: 'The save is missing on the PS5 after uploading', st: 'upload', a: 'The old save was still there, so the console skipped the new one. Delete the old one under **Settings → Storage → Saved Data** and upload again.', k: ['save missing on ps5 storage after upload', 'ps5 skipped the save', 'upload done but not in saved data'] },
+    { q: 'The upload stops because of “Copy Console Settings”', st: 'upload', a: 'Since version 0.4.33, GarlicTransfer stops the upload when the PS5 asks for console settings. Start a new transfer, select only the saves and leave **Copy Console Settings** unchecked on the PS5.', k: ['copy console settings', 'uncheck copy console settings', 'upload stopped console settings', 'global registry requested', 'upload stops right after start transfer'] },
     { q: 'The PS4 save is not visible', st: 'game', a: 'It belongs to the PS4 version of the game, not automatically to the PS5 version. The PS5 version can only use it if the game itself offers an import.', k: ['ps4 save not showing on ps5 version', 'can i use a ps4 save in the ps5 game', 'convert ps4 save to ps5', 'cusa save on ppsa game'] },
     { q: 'The user is missing under “Upload to user”', st: 'upload', a: 'Click **Refresh users**.', k: ['upload to user empty', 'user missing cannot select user upload', 'no users in list upload'] },
     { q: 'Which Title ID do I enter for an external save?', st: 'upload', a: 'Enter the ID of the installed game: `PPSA` (PS5) or `CUSA` (PS4) and five digits. Find it with [[title-id]].', k: ['what title id to enter for external save', 'asks for title id', 'add external save title id'] },
@@ -193,10 +194,10 @@ const GUIDES = [
   ], go: ['error-codes', 'save-missing'] },
 
 { id: 'guided-save', g: 'app', t: 'Guided Save', s: 'Guided Save',
-  intro: 'Guided Save backs up the old save, prepares the new one and helps with the upload, all on one page. It is a desktop feature, as of version 0.4.32.',
+  intro: 'Guided Save backs up the old save, prepares the new one and helps with the upload, all on one page. It is a desktop feature, as of version 0.4.35.',
   k: ['guided save', 'easiest way to install a save', 'community save', 'beginner automatic replace save', 'use a downloaded 100% save'],
   need: ['GarlicSaves account (not needed if your own jailbroken PS5 does the work)', 'PS5 on the same network', 'The game must already have a save on the PS5'],
-  steps: ['Open **Guided Save** and sign in to GarlicSaves with **Sign in**.', 'Click **Find PS5**, choose the console and use **Pair PS5** if needed.', 'Click **Read games from PS5**. When prompted, briefly press the PS5 power button.', 'Choose the game and user. **Show all games** also lists games without a matching community save.', 'Choose a community save or load your own file with **Import my own save**.', 'Click **Back up & prepare replacement**. The PS5 restarts after the backup.', 'Use **Open original backup** to check that the backup exists.', 'Click **Upload to PS5** and follow the prompts on the console.'],
+  steps: ['Open **Guided Save** and sign in to GarlicSaves with **Sign in**.', 'Click **Find PS5**, choose the console and use **Pair PS5** if needed.', 'Click **Read games from PS5**. When prompted, briefly press the PS5 power button.', 'Choose the game and user. **Show all games** also lists games without a matching community save.', 'Choose a community save or load your own file with **Import my own save**.', 'Click **Back up & prepare replacement**. The PS5 restarts after the backup.', 'Use **Open original backup** to check that the backup exists.', 'Click **Upload to PS5** and follow the prompts on the console. Leave **Copy Console Settings** unchecked.'],
   check: ['The game loads the new save and can save again.', 'Only then is it safe to delete the backup.'],
   tip: 'The backup is in the storage folder under “Guided Backups”. Save slots that the new save does not contain are carried over from the backup.',
   probs: [
@@ -508,19 +509,19 @@ const GUIDES = [
   custom: 'downloads',
   // Language code, name, name in English, file size. The files are downloads/garlic-handbook-<code>.pdf
   files: [
-    ['en', 'English', 'English', '3.9 MB'],
+    ['en', 'English', 'English', '4.2 MB'],
     ['de', 'Deutsch', 'German', '4.2 MB'],
-    ['es', 'Español', 'Spanish', '4.2 MB'],
-    ['fr', 'Français', 'French', '4.2 MB'],
-    ['nl', 'Nederlands', 'Dutch', '4.3 MB'],
-    ['pt', 'Português', 'Portuguese', '4.3 MB'],
+    ['es', 'Español', 'Spanish', '4.6 MB'],
+    ['fr', 'Français', 'French', '4.4 MB'],
+    ['nl', 'Nederlands', 'Dutch', '4.4 MB'],
+    ['pt', 'Português', 'Portuguese', '4.4 MB'],
     ['tr', 'Türkçe', 'Turkish', '4.6 MB'],
-    ['ru', 'Русский', 'Russian', '4.8 MB'],
-    ['uk', 'Українська', 'Ukrainian', '4.6 MB'],
-    ['ar', 'العربية', 'Arabic', '2.7 MB'],
-    ['ja', '日本語', 'Japanese', '2.9 MB'],
-    ['zh', '简体中文', 'Chinese', '6.5 MB'],
-    ['ko', '한국어', 'Korean', '4.8 MB']
+    ['ru', 'Русский', 'Russian', '4.6 MB'],
+    ['uk', 'Українська', 'Ukrainian', '5.0 MB'],
+    ['ar', 'العربية', 'Arabic', '2.8 MB'],
+    ['ja', '日本語', 'Japanese', '3.1 MB'],
+    ['zh', '简体中文', 'Chinese', '7.4 MB'],
+    ['ko', '한국어', 'Korean', '5.4 MB']
   ],
   probs: [], go: [] },
 
@@ -563,10 +564,10 @@ const GUIDES = [
   intro: 'What this handbook is based on, and what could not be checked.',
   k: ['who made this handbook', 'is this official', 'sources', 'rules privacy policy'],
   extra: [
-    { h: 'What was tried out', list: ['Public GarlicSaves tools: the search examples in this handbook, the param.sfo viewer with a test file and the Update Lookup with a store link. The Entitlement Dumper was not used.', 'Apollo Save Patcher: a test code applied to a test file.', 'GarlicTransfer: the menus and dialogs of version 0.4.31 in the developer’s preview with a simulated console. For version 0.4.32, only the release notes and the source code were checked.'] },
+    { h: 'What was tried out', list: ['Public GarlicSaves tools: the search examples in this handbook, the param.sfo viewer with a test file and the Update Lookup with a store link. The Entitlement Dumper was not used.', 'Apollo Save Patcher: a test code applied to a test file.', 'GarlicTransfer: the menus and dialogs of version 0.4.31 in the developer’s preview with a simulated console. For version 0.4.35, only the release notes and the source code were checked.'] },
     { h: 'What could not be tried', list: ['Nothing was tested on a real PS5 or PS4, so no real save was transferred.', 'Pages behind the sign-in were not accessible. Their button names come from the public source code and may differ slightly.', '“Extract Backup Saves” is not included in the source code: [[backup-extract]].'] },
     { h: 'Rules and privacy', list: ['Only use saves that you own or are allowed to use.', 'Volunteers process free jobs. Do not upload private documents or passwords.', 'Never share the `config.ini` file. It can contain your access key.'] },
-    { h: 'Sources', list: ['[earthonion on GitHub](https://github.com/earthonion), developer of GarlicSaves and GarlicTransfer', '[Public GarlicSaves tools](https://garlicsaves.com/tools) and [statistics](https://garlicsaves.com/stats), opened on 29 December 2026', '[GarlicSaves technical documentation](https://garlicsaves.com/api/docs)', '[Website source code](https://github.com/earthonion/HTOS-web), also the source of the error code list', '[GarlicTransfer 0.4.32 instructions and source code](https://github.com/earthonion/GarlicTransfer/tree/v0.4.32)', '[Garlic SaveMgr](https://github.com/earthonion/garlic-savemgr), [Apollo Save Patcher](https://bucanero.github.io/apollo-patcher/) and [Save Decrypters](https://bucanero.github.io/save-decrypters/)', '[Privacy policy](https://garlicsaves.com/privacy) and [disclaimer](https://garlicsaves.com/disclaimer)'] }],
+    { h: 'Sources', list: ['[earthonion on GitHub](https://github.com/earthonion), developer of GarlicSaves and GarlicTransfer', '[Public GarlicSaves tools](https://garlicsaves.com/tools) and [statistics](https://garlicsaves.com/stats), opened on 29 December 2026', '[GarlicSaves technical documentation](https://garlicsaves.com/api/docs)', '[Website source code](https://github.com/earthonion/HTOS-web), also the source of the error code list', '[GarlicTransfer 0.4.35 instructions and source code](https://github.com/earthonion/GarlicTransfer/tree/v0.4.35)', '[Garlic SaveMgr](https://github.com/earthonion/garlic-savemgr), [Apollo Save Patcher](https://bucanero.github.io/apollo-patcher/) and [Save Decrypters](https://bucanero.github.io/save-decrypters/)', '[Privacy policy](https://garlicsaves.com/privacy) and [disclaimer](https://garlicsaves.com/disclaimer)'] }],
   tip: 'This handbook was compiled by [@mvknd](https://x.com/mvknd). GarlicSaves hosts this community guide. Its colors and font are based on garlicsaves.com.',
   thanks: 'Created and written by [@mvknd](https://x.com/mvknd). Special thanks to @NBA7 and @yesch for their valuable help and checking.',
   probs: [], go: ['backup-extract', 'programs'] }
